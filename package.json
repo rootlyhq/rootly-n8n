@@ -1,0 +1,56 @@
+{
+	"name": "@rootly/n8n-nodes-rootly",
+	"version": "0.1.0",
+	"description": "Read incidents and alerts from Rootly in n8n workflows",
+	"license": "MIT",
+	"homepage": "https://rootly.com",
+	"keywords": [
+		"n8n-community-node-package",
+		"rootly",
+		"incident-management"
+	],
+	"author": {
+		"name": "Rootly",
+		"email": "support@rootly.com"
+	},
+	"repository": {
+		"type": "git",
+		"url": "git+https://github.com/rootlyhq/n8n-nodes-rootly.git"
+	},
+	"bugs": {
+		"url": "https://github.com/rootlyhq/n8n-nodes-rootly/issues"
+	},
+	"scripts": {
+		"build": "n8n-node build",
+		"dev": "n8n-node dev",
+		"lint": "n8n-node lint",
+		"test": "npm run build && node --test"
+	},
+	"files": [
+		"dist/credentials",
+		"dist/nodes"
+	],
+	"publishConfig": {
+		"access": "public",
+		"provenance": true
+	},
+	"n8n": {
+		"n8nNodesApiVersion": 1,
+		"strict": true,
+		"credentials": [
+			"dist/credentials/RootlyApi.credentials.js"
+		],
+		"nodes": [
+			"dist/nodes/Rootly/Rootly.node.js"
+		]
+	},
+	"devDependencies": {
+		"@n8n/node-cli": "0.58.9",
+		"eslint": "9.39.4",
+		"prettier": "3.8.3",
+		"typescript": "5.9.3"
+	},
+	"peerDependencies": {
+		"n8n-workflow": "*"
+	}
+}
