@@ -38,6 +38,6 @@ In the local editor, add the Rootly node after a Manual Trigger, select a resour
 
 Configure [npm trusted publishing](https://docs.npmjs.com/trusted-publishers/) for `rootlyhq/rootly-n8n` and `publish.yml`, and enable **Allow npm publish**. Push a release tag matching `package.json`, such as `v0.1.0`, to publish with npm provenance. To retry a release, manually dispatch **Validate and publish** from the same tag.
 
-If the package name is new, a signed-in `@rootly` npm maintainer can reserve it with [staged publishing](https://docs.npmjs.com/staged-publishing/). Run `npm ci`, `npm run build`, and `npm stage publish --access public` locally to create the registry placeholder. Reject the staged candidate with `npm stage reject <stage-id>` so GitHub Actions can publish that version with provenance. Configure the trusted publisher just before tagging, since a new configuration expires if it goes unused for two days.
+If the package name is new, a signed-in `@rootly` npm maintainer can reserve it with [staged publishing](https://docs.npmjs.com/staged-publishing/). Run `npm ci`, `npm run build`, and `npx --yes npm@12 stage publish --access public --provenance=false` locally to create the registry placeholder. Reject the staged candidate with `npm stage reject <stage-id>` so GitHub Actions can publish that version with provenance. Configure the trusted publisher just before tagging, since a new configuration expires if it goes unused for two days.
 
 Submit the published version for verification in the [n8n Creator Portal](https://creators.n8n.io/nodes).
