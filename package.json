@@ -15,10 +15,10 @@
 	},
 	"repository": {
 		"type": "git",
-		"url": "git+https://github.com/rootlyhq/n8n-nodes-rootly.git"
+		"url": "git+https://github.com/rootlyhq/rootly-n8n.git"
 	},
 	"bugs": {
-		"url": "https://github.com/rootlyhq/n8n-nodes-rootly/issues"
+		"url": "https://github.com/rootlyhq/rootly-n8n/issues"
 	},
 	"scripts": {
 		"build": "n8n-node build",

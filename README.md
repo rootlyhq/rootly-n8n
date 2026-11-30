@@ -36,6 +36,6 @@ In the local editor, add the Rootly node after a Manual Trigger, select a resour
 
 ## Publishing
 
-Dispatch **Validate and publish** on the repository's `main` branch to publish the package with npm provenance. Set up [npm trusted publishing](https://docs.npmjs.com/trusted-publishers/) for `rootlyhq/n8n-nodes-rootly` and `publish.yml`, or configure the repository’s `NPM_TOKEN` secret with a granular token authorized to create the package for the first publish.
+Dispatch **Validate and publish** on the repository's `main` branch to publish the package with npm provenance. Set up [npm trusted publishing](https://docs.npmjs.com/trusted-publishers/) for `rootlyhq/rootly-n8n` and `publish.yml`, or configure the repository’s `NPM_TOKEN` secret with a granular token authorized to create the package for the first publish.
 
 Submit the published version for verification in the [n8n Creator Portal](https://creators.n8n.io/nodes).
