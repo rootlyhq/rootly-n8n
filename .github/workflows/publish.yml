@@ -4,6 +4,7 @@ on:
   pull_request:
   push:
     branches: [main]
+    tags: [v*]
   workflow_dispatch:
 
 permissions:
@@ -23,7 +24,7 @@ jobs:
       - run: npm test
 
   publish:
-    if: github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/main'
+    if: github.ref_type == 'tag' && (github.event_name == 'push' || github.event_name == 'workflow_dispatch')
     needs: validate
     runs-on: ubuntu-latest
     permissions:
@@ -36,6 +37,13 @@ jobs:
           node-version: '24'
           registry-url: https://registry.npmjs.org
           package-manager-cache: false
+      - name: Verify tag matches package version
+        run: |
+          expected_tag=$(node -p '"v" + require("./package.json").version')
+          if [ "$GITHUB_REF_NAME" != "$expected_tag" ]; then
+            echo "::error::Tag $GITHUB_REF_NAME must match $expected_tag"
+            exit 1
+          fi
       - run: npm ci
       - run: npm run build
       - run: npm publish --access public --provenance
