@@ -23,7 +23,8 @@
 	"scripts": {
 		"build": "n8n-node build",
 		"dev": "n8n-node dev",
-		"lint": "n8n-node lint",
+		"lint": "oxlint --deny-warnings credentials nodes test && n8n-node lint",
+		"format:check": "prettier --check credentials nodes test",
 		"test": "npm run build && node --test"
 	},
 	"files": [
@@ -47,6 +48,7 @@
 	"devDependencies": {
 		"@n8n/node-cli": "0.58.9",
 		"eslint": "9.39.4",
+		"oxlint": "1.96.0",
 		"prettier": "3.8.3",
 		"typescript": "5.9.3"
 	},

@@ -28,6 +28,7 @@ Use Node.js 24 and npm.
 ```sh
 npm ci
 npm run lint
+npm run format:check
 npm test
 npm run dev
 ```
